@@ -70,7 +70,13 @@ export default function Loyalty() {
 
                 <div className={`${styles.headerRight} ${styles.fadeUpDelayed}`}>
                     <GroupPhotos
-                        photos={[gallery1, rice1, sushi2, gallery2, rice2]}
+                        photos={[
+                            { src: gallery1, alt: "Chopsticks lifting noodles from ramen topped with egg and corn" },
+                            { src: rice1, alt: "Sliced breaded cutlet with rice and shredded purple cabbage" },
+                            { src: sushi2, alt: "Assorted sushi rolls and salmon nigiri" },
+                            { src: gallery2, alt: "Ramen with bok choy, corn and soft-boiled egg" },
+                            { src: rice2, alt: "Rice bowl topped with chopped meat, greens and soft-boiled egg" },
+                        ]}
                         size={200}
                     />
 
@@ -82,11 +88,13 @@ export default function Loyalty() {
 
                     <div className={styles.joinBlock}>
                         <a
+                            className={styles.joinButton}
+                            aria-label="Join Kippo Rewards (opens in a new tab)"
                             href="https://www.toasttab.com/kippo-ramen-606-s-broadway/rewardsSignup"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <button>JOIN KIPPO REWARDS</button>
+                            JOIN KIPPO REWARDS
                         </a>
 
                         <p>It's free and takes less than a minute.</p>

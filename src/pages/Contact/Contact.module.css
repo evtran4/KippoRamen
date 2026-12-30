@@ -33,7 +33,7 @@
 }
 
 .subtitle {
-    color: var(--color-vermilion);
+    color: #f46557;
     letter-spacing: 6px;
     font-size: .9rem;
     margin-bottom: 18px;
@@ -90,7 +90,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-    color: #8f8f8f;
+    color: #aaa;
 }
 
 .field input:focus,
@@ -112,7 +112,7 @@ textarea {
 }
 
 button {
-    background: var(--color-vermilion);
+    background: var(--color-vermilion-button);
     color: white;
     border: none;
     padding: 18px 44px;
@@ -123,6 +123,10 @@ button {
 button:disabled {
     opacity: .45;
     cursor: not-allowed;
+}
+
+.success:empty {
+    position: absolute;
 }
 
 .success {
@@ -151,7 +155,8 @@ button:disabled {
     flex-shrink: 0;
 }
 
-.info h4 {
+.info h2 {
+    font-size: 1em;
     color: #F2ECE6;
     margin: 0 0 8px;
     font-weight: 500;
@@ -311,7 +316,7 @@ button:disabled {
         margin: 0;
     }
 
-    .info h4 {
+    .info h2 {
         font-size: 1rem;
         margin: 0 0 6px;
     }

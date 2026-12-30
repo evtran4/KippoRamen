@@ -2,13 +2,13 @@
 import React from 'react';
 import styles from './Components.module.css';
 
-export default function GroupPhotos (params: {photos: string[], size?: number}) {
+export default function GroupPhotos (params: {photos: { src: string; alt: string }[], size?: number}) {
     const { photos, size = 48 } = params;
     const overlap = Math.round(size * 0.25);
 
     return (
         <div className={styles.groupPhotos}>
-            {photos.map((src, index) => (
+            {photos.map(({ src, alt }, index) => (
                 <div
                     key={index}
                     className={styles.groupPhotoItem}
@@ -21,7 +21,7 @@ export default function GroupPhotos (params: {photos: string[], size?: number}) 
                 >
                     <img
                         src={src}
-                        alt={`${index + 1}`}
+                        alt={alt}
                         className={styles.groupPhotoImg}
                     />
                 </div>

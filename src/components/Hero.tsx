@@ -15,10 +15,12 @@ function Hero() {
         <div className={styles.panel}>
 
           <div className={styles.titleContainer}>
-            <img
-              src={logo}
-              alt="Kippo Ramen"
-              className={`${styles.logo} ${styles.animate} ${styles.logoAnim}`} />
+            <h1>
+              <img
+                src={logo}
+                alt="Kippo Ramen"
+                className={`${styles.logo} ${styles.animate} ${styles.logoAnim}`} />
+            </h1>
 
             <p className={`${styles.tagline} ${styles.animate} ${styles.taglineAnim}`}>
               Authentic Japanese Cuisine
@@ -57,26 +59,29 @@ function Hero() {
 
       <section className={styles.bottomBar}>
         <div className={styles.orderRow}>
-          <span className={styles.orderLabel}>Order Online</span>
+          <h2 className={styles.orderLabel}>Order Online</h2>
           <div className={styles.onlineOrder}>
-            <img 
-              src={toast} 
-              alt="toast banner"
-              onClick={() => window.open('https://order.toasttab.com/online/kippo-ramen-606-s-broadway', '_blank')}
-              style={{ cursor: 'pointer' }}
-            />
-            <img 
-              src={uberEats} 
-              alt="uber eats banner"
-              onClick={() => window.open('https://www.ubereats.com/store/kippo-ramen/FdMFTj7LTWOEUFTAiIKTyQ?srsltid=AfmBOoqU-Vqbkij7WYhCdxyStJdlIkizml854ijzVO-Sav3umWoyVMY-', '_blank')}
-              style={{ cursor: 'pointer' }}
-            />
-            <img 
-              src={doordash} 
-              alt="doordash banner"
-              onClick={() => window.open('https://www.doordash.com/store/kippo-ramen-baltimore-25458769/25836351/?srsltid=AfmBOopOzcSrn111dgMC8V9yzfQnJSf-WdRvV2O2Ui-7Id32L9q9xS9V', '_blank')}
-              style={{ cursor: 'pointer' }}
-            />
+            <a
+              href="https://order.toasttab.com/online/kippo-ramen-606-s-broadway"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={toast} alt="Order Kippo Ramen through Toast (opens in a new tab)" />
+            </a>
+            <a
+              href="https://www.ubereats.com/store/kippo-ramen/FdMFTj7LTWOEUFTAiIKTyQ?srsltid=AfmBOoqU-Vqbkij7WYhCdxyStJdlIkizml854ijzVO-Sav3umWoyVMY-"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={uberEats} alt="Order Kippo Ramen through Uber Eats (opens in a new tab)" />
+            </a>
+            <a
+              href="https://www.doordash.com/store/kippo-ramen-baltimore-25458769/25836351/?srsltid=AfmBOopOzcSrn111dgMC8V9yzfQnJSf-WdRvV2O2Ui-7Id32L9q9xS9V"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={doordash} alt="Order Kippo Ramen through DoorDash (opens in a new tab)" />
+            </a>
           </div>
         </div>
 
@@ -84,8 +89,10 @@ function Hero() {
 
         <div className={styles.reviewsBlock}>
           <div className={styles.reviewsHeader}>
-            <span className={styles.reviewsLabel}>What Our Guests Say</span>
-            <span className={styles.reviewsSub}>★★★★★ &nbsp;Google Reviews</span>
+            <h2 className={styles.reviewsLabel}>What Our Guests Say</h2>
+            <span className={styles.reviewsSub}>
+              <span role="img" aria-label="Five stars">★★★★★</span> &nbsp;Google Reviews
+            </span>
           </div>
           <div className={styles.reviewScrollContainer}>
             <ReviewScroll></ReviewScroll>

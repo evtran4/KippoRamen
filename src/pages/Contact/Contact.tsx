@@ -103,9 +103,13 @@ export default function Contact() {
           <form onSubmit={submit}>
             <div className={styles.row}>
               <div className={styles.field}>
-                <label>Name</label>
+                <label htmlFor="contact-name">Name</label>
 
                 <input
+                  id="contact-name"
+                  name="name"
+                  required
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
@@ -113,9 +117,13 @@ export default function Contact() {
               </div>
 
               <div className={styles.field}>
-                <label>Email</label>
+                <label htmlFor="contact-email">Email</label>
 
                 <input
+                  id="contact-email"
+                  name="email"
+                  required
+                  autoComplete="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -125,9 +133,12 @@ export default function Contact() {
             </div>
 
             <div className={styles.field}>
-              <label>Subject</label>
+              <label htmlFor="contact-subject">Subject</label>
 
               <select
+                id="contact-subject"
+                name="subject"
+                required
                 value={subject}
                 onChange={(e) =>
                   setSubject(
@@ -143,9 +154,12 @@ export default function Contact() {
 
             {subject === "Other" && (
               <div className={styles.field}>
-                <label>Other Subject</label>
+                <label htmlFor="contact-otherSubject">Other Subject</label>
 
                 <input
+                  id="contact-otherSubject"
+                  name="otherSubject"
+                  required
                   type="text"
                   maxLength={100}
                   value={otherSubject}
@@ -157,9 +171,12 @@ export default function Contact() {
             )}
 
             <div className={styles.field}>
-              <label>Message</label>
+              <label htmlFor="contact-message">Message</label>
 
               <textarea
+                id="contact-message"
+                name="message"
+                required
                 rows={7}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -172,13 +189,14 @@ export default function Contact() {
                 SEND MESSAGE
               </button>
 
-              {submitted && (
-                <div className={styles.success}>
-                  <CheckCircleOutlined />
-                  We'll get back to you as soon as
-                  possible.
-                </div>
-              )}
+              <div role="status" className={styles.success}>
+                {submitted && (
+                  <>
+                    <CheckCircleOutlined aria-hidden="true" />
+                    We'll get back to you as soon as possible.
+                  </>
+                )}
+              </div>
             </div>
           </form>
         </section>
@@ -188,7 +206,7 @@ export default function Contact() {
             <LocationOnIcon />
 
             <div className={styles.infoText}>
-              <h4>Address</h4>
+              <h2>Address</h2>
               <p>
                 606 S Broadway
                 <br />
@@ -201,7 +219,7 @@ export default function Contact() {
             <PhoneIcon />
 
             <div className={styles.infoText}>
-              <h4>Phone</h4>
+              <h2>Phone</h2>
               <p>(667) 212-4841</p>
             </div>
           </div>
@@ -210,7 +228,7 @@ export default function Contact() {
             <EmailIcon />
 
             <div className={styles.infoText}>
-              <h4>Email</h4>
+              <h2>Email</h2>
               <p>kipporamen606@gmail.com</p>
             </div>
           </div>
@@ -219,7 +237,7 @@ export default function Contact() {
             <AccessTimeIcon />
 
             <div className={styles.infoText}>
-              <h4>Hours</h4>
+              <h2>Hours</h2>
               <p>
                 Mon 5–8:30PM
                 <br />

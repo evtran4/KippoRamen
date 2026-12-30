@@ -39,6 +39,7 @@ export default function Review({ review }: GoogleReviewProps) {
         <div className={styles.header}>
         <div
             className={styles.avatar}
+            aria-hidden="true"
             style={{ backgroundColor: avatarColor }}
         >
             {initial}
@@ -47,7 +48,7 @@ export default function Review({ review }: GoogleReviewProps) {
         <div>
             <div className={styles.name}>{review.name}</div>
 
-            <div className={styles.stars}>
+            <div className={styles.stars} role="img" aria-label={`${review.stars} out of 5 stars`}>
             {Array.from({ length: 5 }, (_, i) => (
                 <span
                 key={i}

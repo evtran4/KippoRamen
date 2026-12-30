@@ -10,12 +10,15 @@ const BADGE_CLASS = {
   'MUST TRY': styles.badgeMustTry,
 } as const;
 
-function ItemCard({ item }: { item: MenuItem }): JSX.Element {
+function ItemCard({ item, heading: Heading }: {
+  item: MenuItem;
+  heading: 'h3' | 'h4';
+}): JSX.Element {
   return (
     <article className={styles.card}>
       <div className={styles.itemHeader}>
         <div className={styles.itemTitleRow}>
-          <h4 className={styles.itemName}>{item.label}</h4>
+          <Heading className={styles.itemName}>{item.label}</Heading>
 
           {item.tag && (
             <span
@@ -96,15 +99,15 @@ export default function Menu(): JSX.Element {
       </header>
 
       {loading && (
-        <main className={styles.section}>
+        <div className={styles.section}>
           <p>Loading menu...</p>
-        </main>
+        </div>
       )}
 
       {error && (
-        <main className={styles.section}>
+        <div className={styles.section}>
           <p>{error}</p>
-        </main>
+        </div>
       )}
 
       {!loading && !error && menu.length > 0 && (
@@ -129,7 +132,7 @@ export default function Menu(): JSX.Element {
             </nav>
           </div>
 
-          <main className={styles.section}>
+          <section className={styles.section}>
             <div className={styles.sectionHeading}>
               <span className={styles.star} aria-hidden="true">
                 ✦
@@ -167,7 +170,7 @@ export default function Menu(): JSX.Element {
 
                     <div className={styles.grid}>
                       {subsection.items.map((item) => (
-                        <ItemCard key={item.label} item={item} />
+                        <ItemCard key={item.label} item={item} heading="h4" />
                       ))}
                     </div>
                   </section>
@@ -175,12 +178,12 @@ export default function Menu(): JSX.Element {
               ) : (
                 <div className={styles.grid}>
                   {activeSection.items?.map((item) => (
-                    <ItemCard key={item.label} item={item} />
+                    <ItemCard key={item.label} item={item} heading="h3" />
                   ))}
                 </div>
               )}
             </div>
-          </main>
+          </section>
         </>
       )}
     </div>
