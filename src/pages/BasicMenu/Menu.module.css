@@ -11,7 +11,7 @@
   --charcoal: #111111;
   --surface: #191919;
   --cream: #f5f0e8;
-  --muted: #888888;
+  --muted: #bcb5ac;
   --gold: #c9a84c;
   --chef-gold: #d4a017;
 
@@ -218,27 +218,27 @@
   font-weight: 700;
   background: transparent;
   border: none;
-  color: var(--cream);
-  opacity: 0.55;
+  color: var(--color-cream-dim);
   cursor: pointer;
-  transition: opacity 0.2s, background-color 0.2s;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   width: fit-content;
 }
 
 .tab:hover {
-  opacity: 1;
+  color: #fff;
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
 
 .tabActive {
   background: var(--vermilion);
   color: #fff;
-  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 /* ── Section ──────────────────────────────────────────────────────────────── */
@@ -365,7 +365,7 @@
 
 .itemDescription {
   margin: 0.45rem 0 0;
-  color: #aaa49b;
+  color: var(--muted);
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 0.88rem;
   line-height: 1.65;
@@ -382,7 +382,7 @@
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   font-family: "Zen Maru Gothic", sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.2;
@@ -417,7 +417,17 @@
   }
 }
 
+@media (max-height: 540px) {
+  .tabsWrapper {
+    position: static;
+  }
+}
+
 @media (max-width: 768px) {
+  .tabsWrapper {
+    top: 60px;
+  }
+
   .navLinks {
     display: none;
   }
@@ -439,7 +449,6 @@
   .tab {
     flex: 0 1 auto;
     padding: 0.8rem 0.9rem;
-    font-size: 0.68rem;
   }
 
   .section {
@@ -511,7 +520,6 @@
 
   .tab {
     padding: 0.7rem 0.65rem;
-    font-size: 0.62rem;
     letter-spacing: 0.08em;
   }
 
@@ -541,12 +549,12 @@
   }
 
   .itemDescription {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
 
   .badge {
-    font-size: 0.52rem;
+    font-size: 0.7rem;
     padding: 0.18rem 0.45rem;
   }
 }
@@ -566,10 +574,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card {
     animation: none;
-  }
-
-  .tab,
-  .card {
     transition: none;
   }
 }

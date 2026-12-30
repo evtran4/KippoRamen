@@ -1,14 +1,10 @@
 import styles from './Hero.module.css';
 import logo from '../assets/logo.png';
-import toast from '../assets/toast.png'
-import uberEats from '../assets/uber-eats.png'
-import doordash from '../assets/doordash.png'
 import heroSpread from '../assets/hero-spread.png';
-import { useNavigate } from 'react-router-dom';
+import { ORDER_URL } from '../ordering';
 import ReviewScroll from './ReviewScroll';
 
 function Hero() {
-  const navigate = useNavigate()
   return (
     <div className="page">
       <section className={styles.hero}>
@@ -35,19 +31,40 @@ function Hero() {
             <span className={styles.accent}>Sapporo miso</span>, and vegetarian
             and vegan options. Enjoy delicious meals served by our friendly,
             attentive staff in a relaxing atmosphere.
-            <br></br><br></br><br></br>
-            Join us at 606 S Broadway, Baltimore, MD 21231
           </p>
 
-          <button
-            type="button"
-            className={`${styles.cta} ${styles.animate} ${styles.ctaAnim}`}
-            onClick={() => {
-              navigate("/Menu");
-            } }
-          >
-            View Our Menu
-          </button>
+          <div className={styles.orderCta}>
+            <a
+              className={styles.cta}
+              href={ORDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Order Now through Toast (opens in a new tab)"
+              aria-describedby="order-options"
+            >
+              Order Now
+            </a>
+            <p id="order-options">Pickup &amp; Delivery</p>
+          </div>
+
+          <section className={styles.visit} aria-label="Visit Kippo Ramen">
+            <div>
+              <h2>Address</h2>
+              <address>606 S Broadway<br />Baltimore, MD 21231</address>
+            </div>
+            <div>
+              <h2>Restaurant Hours</h2>
+              <dl>
+                <dt>Mon</dt><dd>5–8:30 PM</dd>
+                <dt>Tue–Thu</dt>
+                <dd>11:30 AM–2:30 PM <span>&amp; 5–8:30 PM</span></dd>
+                <dt>Fri</dt>
+                <dd>11:30 AM–2:30 PM <span>&amp; 5–10 PM</span></dd>
+                <dt>Sat</dt><dd>11:30 AM–10 PM</dd>
+                <dt>Sun</dt><dd>11:30 AM–8:30 PM</dd>
+              </dl>
+            </div>
+          </section>
         </div>
 
         <div className={`${styles.imageSide} ${styles.animate} ${styles.imageAnim}`}>
@@ -58,35 +75,6 @@ function Hero() {
       </section>
 
       <section className={styles.bottomBar}>
-        <div className={styles.orderRow}>
-          <h2 className={styles.orderLabel}>Order Online</h2>
-          <div className={styles.onlineOrder}>
-            <a
-              href="https://order.toasttab.com/online/kippo-ramen-606-s-broadway"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={toast} alt="Order Kippo Ramen through Toast (opens in a new tab)" />
-            </a>
-            <a
-              href="https://www.ubereats.com/store/kippo-ramen/FdMFTj7LTWOEUFTAiIKTyQ?srsltid=AfmBOoqU-Vqbkij7WYhCdxyStJdlIkizml854ijzVO-Sav3umWoyVMY-"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={uberEats} alt="Order Kippo Ramen through Uber Eats (opens in a new tab)" />
-            </a>
-            <a
-              href="https://www.doordash.com/store/kippo-ramen-baltimore-25458769/25836351/?srsltid=AfmBOopOzcSrn111dgMC8V9yzfQnJSf-WdRvV2O2Ui-7Id32L9q9xS9V"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={doordash} alt="Order Kippo Ramen through DoorDash (opens in a new tab)" />
-            </a>
-          </div>
-        </div>
-
-        <div className={styles.barDivider} />
-
         <div className={styles.reviewsBlock}>
           <div className={styles.reviewsHeader}>
             <h2 className={styles.reviewsLabel}>What Our Guests Say</h2>

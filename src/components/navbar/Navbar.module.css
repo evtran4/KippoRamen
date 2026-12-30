@@ -55,15 +55,16 @@
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   color: var(--cream);
-  opacity: 0.6;
+  opacity: 0.8;
   transition: opacity 0.2s;
 }
 
+.link:focus-visible,
 .link:hover {
   opacity: 1;
 }
 
-.linkActive {
+.link[aria-current="page"] {
   color: var(--color-vermilion-text);
   opacity: 1;
 }
@@ -75,7 +76,6 @@
   gap: 0.75rem;
 }
 
-.btnOutline,
 .btnFilled {
   padding: 0.45rem 1.1rem;
   font-family: "Zen Maru Gothic", sans-serif;
@@ -85,27 +85,15 @@
   cursor: pointer;
 }
 
-.btnOutline {
-  background: transparent;
-  border: 1.5px solid var(--cream);
-  color: var(--cream);
-  transition: background 0.2s, color 0.2s;
-}
-
-.btnOutline:hover {
-  background: var(--cream);
-  color: var(--charcoal);
-}
-
 .btnFilled {
   background: var(--vermilion);
   border: 1.5px solid var(--vermilion);
   color: #fff;
-  transition: opacity 0.2s;
+  transition: background-color 0.2s;
 }
 
 .btnFilled:hover {
-  opacity: 0.85;
+  background: var(--color-vermilion-deep);
 }
 
 /* ── Hamburger ────────────────────────────────────────────────────────────── */
@@ -183,20 +171,23 @@
   letter-spacing: 0.12em;
 
   color: #ffffff;
-  opacity: 0.75;
 
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: transform 0.2s;
 }
 
 .mobileLink:hover {
-  opacity: 1;
   transform: translateY(-1px);
 }
 
-.mobileLinkActive {
-  color: #ffffff;
-  opacity: 1;
+.mobileMenu :focus-visible {
+  outline-color: #fff;
+}
+
+.nav [aria-current="page"],
+.mobileMenu [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 /* ── Mobile CTAs ──────────────────────────────────────────────────────────── */
@@ -212,7 +203,6 @@
   margin-top: 56px;
 }
 
-.mobileBtnOutline,
 .mobileBtnFilled {
   text-align: center;
   width: 100%;
@@ -226,29 +216,16 @@
   cursor: pointer;
 }
 
-.mobileBtnOutline {
-  background: transparent;
-  border: 1.5px solid #ffffff;
-  color: #ffffff;
-
-  transition: background 0.2s, color 0.2s;
-}
-
-.mobileBtnOutline:hover {
-  background: #ffffff;
-  color: var(--vermilion);
-}
-
 .mobileBtnFilled {
   background: #ffffff;
   border: 1.5px solid #ffffff;
   color: #c0392b;
 
-  transition: opacity 0.2s;
+  transition: color 0.2s;
 }
 
 .mobileBtnFilled:hover {
-  opacity: 0.85;
+  color: var(--color-vermilion-deep);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */

@@ -1,3 +1,4 @@
+import { ORDER_URL } from "../../ordering";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
@@ -9,13 +10,7 @@ const NAV_LINKS = [
   { label: "LOYALTY", to: "/Loyalty" },
 ] as const;
 
-const ORDER_URL = "https://order.toasttab.com/online/kippo-ramen-606-s-broadway";
-
-interface NavbarProps {
-  activeLink: (typeof NAV_LINKS)[number]["label"];
-}
-
-export default function Navbar({ activeLink }: NavbarProps) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -73,7 +68,7 @@ export default function Navbar({ activeLink }: NavbarProps) {
         <ul className={styles.links}>
           {NAV_LINKS.map(({ label, to }) => (
             <li key={label}>
-              <NavLink to={to} className={`${styles.link} ${label === activeLink ? styles.linkActive : ""}`}>
+              <NavLink to={to} className={styles.link}>
                 {label}
               </NavLink>
             </li>
@@ -81,7 +76,6 @@ export default function Navbar({ activeLink }: NavbarProps) {
         </ul>
 
         <div className={styles.ctas}>
-          <NavLink className={styles.btnOutline} to="/Contact">CONTACT</NavLink>
           {orderLink(styles.btnFilled)}
         </div>
 
@@ -113,7 +107,7 @@ export default function Navbar({ activeLink }: NavbarProps) {
               <NavLink
                 key={label}
                 to={to}
-                className={`${styles.mobileLink} ${label === activeLink ? styles.mobileLinkActive : ""}`}
+                className={styles.mobileLink}
               >
                 {label}
               </NavLink>
@@ -121,9 +115,6 @@ export default function Navbar({ activeLink }: NavbarProps) {
           </div>
 
           <div className={styles.mobileCtas}>
-            <NavLink className={styles.mobileBtnOutline} to="/Contact">
-              CONTACT
-            </NavLink>
             {orderLink(styles.mobileBtnFilled)}
           </div>
         </div>
