@@ -44,6 +44,11 @@
    HEADER
 ======================================== */
 
+.headerContainer,
+.cardContainer {
+    background-color: #121212;
+}
+
 .headerContainer {
     display: flex;
     flex-wrap: wrap;
@@ -62,7 +67,7 @@
     font-family: var(--font-display) !important;
     font-weight: 600;
     font-size: 14px;
-    color: #c0392b !important;
+    color: var(--color-vermilion-text) !important;
     letter-spacing: 3px;
     margin-bottom: 16px;
 }
@@ -109,8 +114,8 @@
     text-align: center;
 }
 
-.joinBlock button {
-    background-color: var(--color-vermilion);
+.joinButton {
+    background-color: var(--color-vermilion-button);
     color: var(--color-cream);
     border: none;
     padding: 16px 40px;
@@ -125,13 +130,13 @@
         box-shadow 0.2s ease;
 }
 
-.joinBlock button:hover {
+.joinButton:hover {
     background-color: var(--color-vermilion-deep);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-.joinBlock button:active {
+.joinButton:active {
     transform: translateY(0);
 }
 
@@ -296,8 +301,8 @@
         gap: 10px;
     }
 
-    .joinBlock button {
-        width: min(100%, 300px);
+    .joinButton {
+        max-width: min(100%, 300px);
         padding: 15px 20px;
         font-size: 13px;
         letter-spacing: 1.5px;
@@ -409,7 +414,7 @@
     }
 
     .card,
-    .joinBlock button {
+    .joinButton {
         transition: none;
     }
 }

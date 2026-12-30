@@ -3,3 +3,24 @@
   min-height: 100vh;
   background-color: #111111;
 }
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 101;
+  transform: translateY(-150%);
+  padding: 0.75rem 1rem;
+  background: #111;
+  color: var(--color-cream);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  transform: none;
+}
+
+#main-content {
+  scroll-margin-top: 64px;
+  outline-offset: -3px;
+}

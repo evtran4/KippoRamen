@@ -124,12 +124,13 @@
     border: 2px solid var(--color-gold);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     overflow: hidden;
-    flex-shrink: 0;
+    min-width: 0;
+    aspect-ratio: 1;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 
     /* Continuously scale with viewport */
     width: clamp(70px, 14vw, 200px) !important;
-    height: clamp(70px, 14vw, 200px) !important;
+    height: auto !important;
 }
 
 .groupPhotoImg {
@@ -144,7 +145,7 @@
 @media (max-width: 520px) {
     .groupPhotoItem {
         width: clamp(58px, 27vw, 500px) !important;
-        height: clamp(58px, 27vw, 500px) !important;
+
         border-width: 1.5px;
     }
 

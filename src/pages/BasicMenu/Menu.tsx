@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import styles from './Menu.module.css';
-import { MenuItem, MenuSection } from '../../BasicMenu';
+import { menu as staticMenu, MenuItem, MenuSection } from '../../BasicMenu';
 
+// Set to false to fetch the live menu instead.
+const USE_STATIC_MENU = true;
+const initialMenu = USE_STATIC_MENU ? staticMenu : [];
 const MENU_URL = 'https://getmenu-qrzfpevbxa-uc.a.run.app';
 
 const BADGE_CLASS = {
@@ -10,17 +13,19 @@ const BADGE_CLASS = {
   'MUST TRY': styles.badgeMustTry,
 } as const;
 
-function ItemCard({ item }: { item: MenuItem }): JSX.Element {
+function ItemCard({ item, heading: Heading }: {
+  item: MenuItem;
+  heading: 'h3' | 'h4';
+}): JSX.Element {
   return (
     <article className={styles.card}>
       <div className={styles.itemHeader}>
         <div className={styles.itemTitleRow}>
-          <h4 className={styles.itemName}>{item.label}</h4>
+          <Heading className={styles.itemName}>{item.label}</Heading>
 
           {item.tag && (
             <span
               className={`${styles.badge} ${BADGE_CLASS[item.tag]}`}
-              aria-label={item.tag}
             >
               {item.tag}
             </span>
@@ -36,12 +41,14 @@ function ItemCard({ item }: { item: MenuItem }): JSX.Element {
 }
 
 export default function Menu(): JSX.Element {
-  const [menu, setMenu] = useState<MenuSection[]>([]);
-  const [active, setActive] = useState<string>('');
-  const [loading, setLoading] = useState(true);
+  const [menu, setMenu] = useState<MenuSection[]>(initialMenu);
+  const [active, setActive] = useState(initialMenu[0]?.title ?? '');
+  const [loading, setLoading] = useState(!USE_STATIC_MENU);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (USE_STATIC_MENU) return;
+
     const fetchMenu = async () => {
       try {
         setLoading(true);
@@ -96,15 +103,15 @@ export default function Menu(): JSX.Element {
       </header>
 
       {loading && (
-        <main className={styles.section}>
+        <div className={styles.section}>
           <p>Loading menu...</p>
-        </main>
+        </div>
       )}
 
       {error && (
-        <main className={styles.section}>
+        <div className={styles.section}>
           <p>{error}</p>
-        </main>
+        </div>
       )}
 
       {!loading && !error && menu.length > 0 && (
@@ -119,9 +126,8 @@ export default function Menu(): JSX.Element {
                     active === section.title ? styles.tabActive : ''
                   }`}
                   onClick={() => setActive(section.title)}
-                  aria-current={
-                    active === section.title ? 'page' : undefined
-                  }
+                  aria-pressed={active === section.title}
+                  aria-controls="menu-items"
                 >
                   {section.title}
                 </button>
@@ -129,7 +135,7 @@ export default function Menu(): JSX.Element {
             </nav>
           </div>
 
-          <main className={styles.section}>
+          <section id="menu-items" className={styles.section}>
             <div className={styles.sectionHeading}>
               <span className={styles.star} aria-hidden="true">
                 ✦
@@ -146,14 +152,14 @@ export default function Menu(): JSX.Element {
 
             <div className={styles.sectionContainer}>
               {activeSection.subsections ? (
-                activeSection.subsections.map((subsection) => (
+                activeSection.subsections.map((subsection, index) => (
                   <section
                     key={subsection.title}
                     className={styles.subsection}
-                    aria-labelledby={`subsection-${subsection.title}`}
+                    aria-labelledby={`subsection-${index}`}
                   >
                     <h3
-                      id={`subsection-${subsection.title}`}
+                      id={`subsection-${index}`}
                       className={styles.subsectionTitle}
                     >
                       {subsection.title}
@@ -167,7 +173,7 @@ export default function Menu(): JSX.Element {
 
                     <div className={styles.grid}>
                       {subsection.items.map((item) => (
-                        <ItemCard key={item.label} item={item} />
+                        <ItemCard key={item.label} item={item} heading="h4" />
                       ))}
                     </div>
                   </section>
@@ -175,12 +181,12 @@ export default function Menu(): JSX.Element {
               ) : (
                 <div className={styles.grid}>
                   {activeSection.items?.map((item) => (
-                    <ItemCard key={item.label} item={item} />
+                    <ItemCard key={item.label} item={item} heading="h3" />
                   ))}
                 </div>
               )}
             </div>
-          </main>
+          </section>
         </>
       )}
     </div>
